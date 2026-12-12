@@ -24,7 +24,7 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npm run build -- --base=/userops-portfolio/
+      - run: npm run build -- --base=/data-engineer-portfolio/
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist

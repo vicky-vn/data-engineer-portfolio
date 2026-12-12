@@ -4,7 +4,7 @@ React, TypeScript, and Vite portfolio with an interactive professional experienc
 
 ## 1. Pull the latest version
 
-Open a terminal in the `UserOps_Portfolio` folder. If `git status --short` lists any local edits, review them before switching branches or pulling.
+Open a terminal in the `data-engineer-portfolio` folder. If `git status --short` lists any local edits, review them before switching branches or pulling.
 
 ```sh
 git status --short
@@ -36,7 +36,7 @@ npm run dev
 Open the URL Vite prints. Check the updated content, photo, and both résumé buttons. Press **Ctrl+C** to stop the preview, then run the same build GitHub Pages uses.
 
 ```sh
-npm run build -- --base=/userops-portfolio/
+npm run build -- --base=/data-engineer-portfolio/
 ```
 
 ## 4. Commit, push, and check the deployment
@@ -55,7 +55,7 @@ git commit -m "Update portfolio profile"
 git push origin main
 ```
 
-Every push to `main` starts the **Deploy portfolio to GitHub Pages** workflow. Wait for both **build** and **deploy** to succeed, then open the live site and check your changes. If a job fails, open it and read the first failing step. [Deployment runs](https://github.com/vicky-vn/userops-portfolio/actions/workflows/pages.yml) · [Live portfolio](https://vicky-vn.github.io/userops-portfolio/)
+Every push to `main` starts the **Deploy portfolio to GitHub Pages** workflow. Wait for both **build** and **deploy** to succeed, then open the live site and check your changes. If a job fails, open it and read the first failing step. [Deployment runs](https://github.com/vicky-vn/data-engineer-portfolio/actions/workflows/pages.yml) · [Live portfolio](https://vicky-vn.github.io/data-engineer-portfolio/)
 
 ## 5. Roll back a published change
 
@@ -67,7 +67,7 @@ Use `git log --oneline -10` to find the commit that introduced the problem. Repl
 
 ```sh
 git revert --no-edit BAD_SHA
-npm run build -- --base=/userops-portfolio/
+npm run build -- --base=/data-engineer-portfolio/
 ```
 
 Once the build passes, run `git push origin main`. Git records the reversal as a new commit, and GitHub Pages deploys it. If Git reports a conflict and you want to stop, run `git revert --abort`. [Git revert reference](https://git-scm.com/docs/git-revert)
@@ -79,7 +79,7 @@ Use this when you want the whole site back as it was. Replace `GOOD_SHA` with th
 ```sh
 git restore --source=GOOD_SHA --staged --worktree -- .
 git diff --cached --stat
-npm run build -- --base=/userops-portfolio/
+npm run build -- --base=/data-engineer-portfolio/
 ```
 
 Review the staged changes and confirm the build passes before you commit and push.
@@ -89,7 +89,7 @@ git commit -m "Restore last working portfolio"
 git push origin main
 ```
 
-Wait for Pages to finish deploying and verify the live site again. [Deployment runs](https://github.com/vicky-vn/userops-portfolio/actions/workflows/pages.yml)
+Wait for Pages to finish deploying and verify the live site again. [Deployment runs](https://github.com/vicky-vn/data-engineer-portfolio/actions/workflows/pages.yml)
 
 ## Artwork sources
 
