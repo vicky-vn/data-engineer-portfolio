@@ -58,9 +58,8 @@ export const portfolio: Portfolio = {
     expertise: ['Python', 'SQL', 'PySpark', 'Microsoft Fabric', 'AWS Glue', 'dbt', 'Apache Airflow'],
   },
   about: [
-    'I’m a data engineer based in Ontario. I build pipelines that turn raw files, API responses and activity logs into tables people can use for reporting.',
-    'At Accenture, I built a Microsoft Fabric pipeline that processes over 20,000 activity records each day. I use PySpark to remove duplicates and SQL to check the data before it reaches reports.',
-    'At Cognizant, I used AWS Glue to transform and catalog over 500 datasets in Amazon S3. At the University of Windsor, I rewrote the Python transformations in an API pipeline and cut processing time by 30%.',
+    'I specialize in cloud data engineering on Microsoft Fabric and AWS, with a focus on ETL architecture, lakehouse design, and data quality.',
+    'My core stack includes Fabric Data Factory and AWS Glue for ingestion, Python and PySpark for transformation, and SQL and dbt for data modeling and validation.',
   ],
   skills: [
     {
@@ -109,7 +108,7 @@ export const portfolio: Portfolio = {
       icon: 'organizations/accenture.png',
       period: 'Jan 2026 – Present',
       achievement: 'Built a daily pipeline that cleans 20,000+ activity records per run.',
-      description: 'I turn raw user activity logs into reporting tables in Microsoft Fabric.',
+      description: 'Microsoft Fabric lakehouse for user activity analytics, with daily ingestion through Data Factory, PySpark transformations, and SQL validation.',
       highlights: [
         'Scheduled daily imports of 10+ JSON files in Fabric Data Factory, cutting manual work by 20%.',
         'Parsed and deduplicated events in PySpark notebooks and applied Z-Ordering to the Delta tables.',
@@ -125,7 +124,7 @@ export const portfolio: Portfolio = {
       icon: 'organizations/university-of-windsor.svg',
       period: 'May 2025 – Aug 2025',
       achievement: 'Cut processing time by 30% for batches of 1,000+ API records.',
-      description: 'I built an ETL pipeline that brought public API data and university records together for reporting.',
+      description: 'Python and pandas ETL pipeline integrating public REST API data with university records in SQL.',
       highlights: [
         'Automated requests to public REST APIs, fetching 50 records per page until each batch was complete.',
         'Parsed XML responses into pandas DataFrames and standardized more than 800 records.',
@@ -141,7 +140,7 @@ export const portfolio: Portfolio = {
       icon: 'organizations/cognizant.png',
       period: 'Jul 2020 – Apr 2023',
       achievement: 'Transformed and cataloged 500+ S3 datasets with AWS Glue.',
-      description: 'I automated ETL jobs in AWS Glue and built SQL Server pipelines for reporting.',
+      description: 'Enterprise data integration and reporting across Amazon S3, AWS Glue, dbt, and SQL Server.',
       highlights: [
         'Built Flask APIs and validation pipelines to load master data from CSV files and external APIs into SQL Server.',
         'Standardized records across 15+ tables, improving reporting accuracy by 30%.',
@@ -157,7 +156,7 @@ export const portfolio: Portfolio = {
       icon: 'organizations/cognizant.png',
       period: 'Feb 2020 – Jun 2020',
       achievement: 'Automated batch ingestion for 500+ CSV files with Python.',
-      description: 'I prepared source data for batch ETL jobs and investigated failed loads.',
+      description: 'Batch ingestion and data cleansing with Python and PySpark on Databricks.',
       highlights: [
         'Cleaned and transformed datasets of 300 MB or more with PySpark on Databricks.',
         'Wrote Python scripts to configure file imports and feed CSV records into batch pipelines.',

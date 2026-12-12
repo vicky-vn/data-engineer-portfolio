@@ -1,7 +1,6 @@
 import { ArrowUpRight, FileText, GraduationCap, Mail, MapPin, X, Zap } from 'lucide-react'
 import { useRef } from 'react'
 import { fullName, portfolio, profilePictureUrl, publicFileUrl, resumeUrl } from './data/portfolio'
-import type { PortfolioEntry } from './data/portfolio'
 import { SiteLink } from './SiteLink'
 import { TagList } from './TagList'
 import './overview.css'
@@ -9,13 +8,6 @@ import './overview.css'
 const { overview, contact, experience, certifications, education } = portfolio
 const linkedIn = contact.links.find(link => link.label === 'LinkedIn')
 const degree = education[0]
-const employers = new Map<string, PortfolioEntry[]>()
-for (const role of experience) {
-  if (!role.organization) continue
-  const roles = employers.get(role.organization)
-  if (roles) roles.push(role)
-  else employers.set(role.organization, [role])
-}
 const stats = [
   { value: overview.years, suffix: '+', label: 'Years of experience' },
   { value: overview.fortune500Companies, label: 'Fortune 500 companies' },
@@ -91,20 +83,18 @@ export function CareerOverview() {
           <div className="overview-body">
             <div className="overview-experience">
               <h3>Experience</h3>
-              <ul className="overview-employers">
-                {Array.from(employers, ([organization, roles]) => {
-                  const icon = roles.find(role => role.icon)?.icon
-                  return (
-                    <li key={organization}>
-                      <span className="experience-role-logo">
-                        {icon ? <img src={publicFileUrl(icon)} alt={organization} /> : organization}
-                      </span>
-                      <ul className="overview-role-titles" aria-label={`Roles at ${organization}`}>
-                        {roles.map(role => <li key={role.id}>{role.title}</li>)}
-                      </ul>
-                    </li>
-                  )
-                })}
+              <ul className="overview-positions">
+                {experience.map(({ id, title, organization, icon, period }) => (
+                  <li key={id}>
+                    <span className="experience-role-logo">
+                      {icon ? <img src={publicFileUrl(icon)} alt={organization ?? ''} /> : organization}
+                    </span>
+                    <div>
+                      <strong>{title}</strong>
+                      {period && <p>{period}</p>}
+                    </div>
+                  </li>
+                ))}
               </ul>
             </div>
             <div>
