@@ -16,41 +16,49 @@ const logos = [
   { file: 'badges/microsoft-fabric.svg', x: 324, y: 280, size: 39 },
 ]
 
-// Each tier has a fixed position and a separate moving group so that
-// the bevels, reflections and indicator lights travel with the cylinder.
+// Medallion architecture, from raw data at the base to reporting at the top.
+const tiers = [
+  { tier: 'base', metal: 'bronze', edge: '#633017', mid: '#ac5827', light: '#ec9c61', rim: '#ffd1a0' },
+  { tier: 'middle', metal: 'silver', edge: '#485566', mid: '#94a3b4', light: '#d7e2ed', rim: '#f7fcff' },
+  { tier: 'lid', metal: 'gold', edge: '#865005', mid: '#d69a16', light: '#ffda61', rim: '#fff4bb' },
+]
+
 function DatabaseStack() {
   return (
     <g className="data-store">
       <defs>
-        <linearGradient id="copper-side">
-          <stop stopColor="#71301d" />
-          <stop offset=".1" stopColor="#bd522c" />
-          <stop offset=".31" stopColor="#f7a56c" />
-          <stop offset=".46" stopColor="#da713e" />
-          <stop offset=".81" stopColor="#9c361c" />
-          <stop offset=".96" stopColor="#712813" />
-          <stop offset="1" stopColor="#ae4924" />
-        </linearGradient>
-        <linearGradient id="copper-top" x2=".85" y2="1">
-          <stop stopColor="#ffebc9" />
-          <stop offset=".48" stopColor="#ffb57d" />
-          <stop offset="1" stopColor="#d86837" />
-        </linearGradient>
+        {tiers.map(({ metal, edge, mid, light, rim }) => (
+          <g key={metal}>
+            <linearGradient id={`${metal}-side`}>
+              <stop stopColor={edge} />
+              <stop offset=".1" stopColor={mid} />
+              <stop offset=".31" stopColor={light} />
+              <stop offset=".54" stopColor={mid} />
+              <stop offset=".94" stopColor={edge} />
+              <stop offset="1" stopColor={mid} />
+            </linearGradient>
+            <linearGradient id={`${metal}-top`} x2=".85" y2="1">
+              <stop stopColor={rim} />
+              <stop offset=".5" stopColor={light} />
+              <stop offset="1" stopColor={mid} />
+            </linearGradient>
+          </g>
+        ))}
         <radialGradient id="tier-shadow">
-          <stop stopColor="#491c0a" stopOpacity=".8" />
-          <stop offset="1" stopColor="#491c0a" stopOpacity="0" />
+          <stop stopColor="#271e15" stopOpacity=".8" />
+          <stop offset="1" stopColor="#271e15" stopOpacity="0" />
         </radialGradient>
       </defs>
-      {['base', 'middle', 'lid'].map((tier, i) => (
+      {tiers.map(({ tier, metal, edge, rim }, i) => (
         <g key={tier} transform={`translate(200 ${216 - 28 * i})`}>
           <g className={`data-tier tier-${tier}`}>
-            <ellipse cy="21" rx="49" ry="16" fill="#732e19" />
-            <path d="M-50 0 V19 A50 16 0 0 0 50 19 V0Z" fill="url(#copper-side)" />
-            <path d="M-49 18 A49 16 0 0 0 49 18" fill="none" stroke="#ffbe84" strokeOpacity=".55" />
-            <ellipse rx="50" ry="16" fill="url(#copper-top)" stroke="#ffdaab" />
-            <ellipse rx="40" ry="11" fill="none" stroke="#9a401f" strokeOpacity=".45" />
+            <ellipse cy="21" rx="49" ry="16" fill={edge} />
+            <path d="M-50 0 V19 A50 16 0 0 0 50 19 V0Z" fill={`url(#${metal}-side)`} />
+            <path d="M-49 18 A49 16 0 0 0 49 18" fill="none" stroke={rim} strokeOpacity=".55" />
+            <ellipse rx="50" ry="16" fill={`url(#${metal}-top)`} stroke={rim} />
+            <ellipse rx="40" ry="11" fill="none" stroke={edge} strokeOpacity=".45" />
             {tier !== 'lid' && <ellipse className="tier-shadow" rx="49" ry="15" fill="url(#tier-shadow)" />}
-            <circle cx="33" cy="22" r="3.5" fill="#71301d" />
+            <circle cx="33" cy="22" r="3.5" fill={edge} />
             <circle className="data-light" cx="33" cy="22" r="2.5" fill="#fff2c2" />
           </g>
         </g>
