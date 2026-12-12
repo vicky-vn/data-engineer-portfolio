@@ -48,19 +48,19 @@ type Portfolio = {
 export const portfolio: Portfolio = {
   name: { first: 'Vignesh', last: 'Natarajan', nickname: 'Vin' },
   profilePicture: { file: 'vignesh-natarajan.jpg', alt: 'Portrait of Vignesh Natarajan' },
-  roles: ['AI UserOps SME', 'Software Developer - AI & Data Solutions'],
-  focus: ['Enterprise AI', 'API Diagnostics', 'Software Engineering'],
+  roles: ['Data Engineer'],
+  focus: ['ETL Pipelines', 'Lakehouses', 'Data Modeling'],
   location: 'Ontario, Canada',
-  headline: '5x Microsoft Certified | 1x AWS Certified',
+  headline: 'Certified in data engineering by Microsoft and AWS',
   overview: {
     years: 4,
     fortune500Companies: 2,
-    expertise: ['Python', 'C#/.NET', 'REST APIs', 'SQL', 'FastAPI', 'Grafana', 'AWS'],
+    expertise: ['Python', 'SQL', 'PySpark', 'Microsoft Fabric', 'AWS Glue', 'dbt', 'Apache Airflow'],
   },
   about: [
-    'I’m an AI UserOps subject matter expert at Accenture, where I work with a leading AI client to resolve complex technical issues for enterprise customers.',
-    'My engineering experience spans two Fortune 500 companies, Accenture and Cognizant. I’ve built backend services in C#/.NET, optimized SQL queries, and automated API diagnostics with Python.',
-    'I trace failures through code and logs, then work with engineering teams to reproduce defects and help customers understand the next steps.',
+    'I’m a data engineer based in Ontario. I build pipelines that turn raw files, API responses and activity logs into tables people can use for reporting.',
+    'At Accenture, I built a Microsoft Fabric pipeline that processes over 20,000 activity records each day. I use PySpark to remove duplicates and SQL to check the data before it reaches reports.',
+    'At Cognizant, I used AWS Glue to transform and catalog over 500 datasets in Amazon S3. At the University of Windsor, I rewrote the Python transformations in an API pipeline and cut processing time by 30%.',
   ],
   skills: [
     {
@@ -184,6 +184,15 @@ export const portfolio: Portfolio = {
   ],
   projects: [
     {
+      id: 'cryptoxtract',
+      title: 'CryptoXtract',
+      description: 'A containerized ETL pipeline that turns CoinGecko market data into an analytics-ready PostgreSQL dataset.',
+      tags: ['Python', 'dbt', 'Apache Airflow', 'PostgreSQL', 'Docker'],
+      links: [
+        { label: 'View on GitHub', href: 'https://github.com/vicky-vn/CryptoXtract' },
+      ],
+    },
+    {
       id: 'filterit',
       title: 'FilterIt',
       description: 'A privacy firewall that redacts sensitive information before it reaches a language model.',
@@ -194,15 +203,6 @@ export const portfolio: Portfolio = {
       tags: ['Python', 'Flask', 'React', 'MongoDB', 'spaCy', 'OpenAI APIs'],
       links: [
         { label: 'View on GitHub', href: 'https://github.com/vicky-vn/filterIt' },
-      ],
-    },
-    {
-      id: 'cryptoxtract',
-      title: 'CryptoXtract',
-      description: 'A containerized ETL pipeline that turns CoinGecko market data into an analytics-ready PostgreSQL dataset.',
-      tags: ['Python', 'dbt', 'Apache Airflow', 'PostgreSQL', 'Docker'],
-      links: [
-        { label: 'View on GitHub', href: 'https://github.com/vicky-vn/CryptoXtract' },
       ],
     },
   ],
