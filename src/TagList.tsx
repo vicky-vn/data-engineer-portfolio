@@ -5,6 +5,8 @@ const marks: Record<string, string> = {
   Postman: 'postman', cURL: 'curl', Grafana: 'grafana', Datadog: 'datadog', Jira: 'jira',
   PostgreSQL: 'postgresql', MongoDB: 'mongodb', Docker: 'docker', Git: 'git', Linux: 'linux',
   'Apache Airflow': 'apacheairflow',
+  PySpark: 'apachespark', 'Spark SQL': 'sparksql', 'Delta Lake': 'deltalake',
+  Streamlit: 'streamlit', pytest: 'pytest',
 }
 
 export function TagList({ tags, label }: { tags: string[]; label?: string }) {
