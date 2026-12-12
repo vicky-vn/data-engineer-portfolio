@@ -94,3 +94,5 @@ Wait for Pages to finish deploying and verify the live site again. [Deployment r
 ## Artwork sources
 
 The timeline uses employer and school wordmarks from [Accenture](https://www.accenture.com/us-en), [Cognizant](https://www.cognizant.com/us/en/about-cognizant/media-files), [University of Windsor](https://www.uwindsor.ca/), and [SRM Institute of Science & Technology](https://seeklogo.com/vector-logo/381994/srm-institute-of-science-and-technology).
+
+The hero uses [Python](https://github.com/devicons/devicon/blob/master/icons/python/python-original.svg) and [AWS](https://github.com/devicons/devicon/blob/master/icons/amazonwebservices/amazonwebservices-original.svg) artwork from [Devicon](public/orbit/DEVICON-LICENSE.txt), the [Databricks mark from Simple Icons](https://github.com/simple-icons/simple-icons/blob/develop/icons/databricks.svg), and the existing [Microsoft Fabric artwork](public/badges/MICROSOFT-FABRIC-LICENSE.txt).

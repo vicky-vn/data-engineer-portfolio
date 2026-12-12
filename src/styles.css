@@ -368,8 +368,8 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
 .data-packet { stroke: var(--accent); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 4 46; }
 .data-rings .data-packet { stroke-dasharray: .8 1 .2 48; }
 .data-rings g:last-child .data-packet { stroke: var(--muted); }
-.data-nodes { fill: var(--surface); stroke: var(--edge); stroke-width: 1.2; }
-.data-store { filter: drop-shadow(0 6px 7px #69260d36); }
+.data-node { fill: #fffdf8; stroke: var(--edge); stroke-width: 1.2; }
+.data-store { --stack-cycle: 7.2s; filter: drop-shadow(0 6px 7px #69260d36); }
 .data-bars rect:nth-child(2) { fill: var(--accent); }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -378,8 +378,14 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
   .data-routes .data-packet { animation: data-flow 4s linear infinite; }
   .data-routes g:nth-child(even) .data-packet { animation-delay: -1s; }
   .data-light { animation: data-write 2s ease-in-out infinite; }
-  .data-store g:nth-child(2) .data-light { animation-delay: -.3s; }
-  .data-store g:nth-child(3) .data-light { animation-delay: -.6s; }
+  .tier-middle .data-light { animation-delay: -.3s; }
+  .tier-lid .data-light { animation-delay: -.6s; }
+  .data-tier { animation: var(--stack-cycle) ease-in-out infinite; }
+  .tier-base { animation-name: stack-base; }
+  .tier-middle { animation-name: stack-middle; }
+  .tier-lid { animation-name: stack-lid; }
+  .tier-shadow { animation: stack-shadow var(--stack-cycle) ease-in-out infinite; }
+  .tier-middle .tier-shadow { animation-name: lid-shadow; }
   .data-bars rect {
     transform-box: fill-box;
     transform-origin: bottom;
@@ -387,7 +393,30 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
   }
   .data-bars rect:nth-child(2) { animation-delay: -1.3s; }
   .data-bars rect:nth-child(3) { animation-delay: -2.6s; }
-  .hero[data-playing="false"] :is(.data-packet, .data-light, .data-bars rect) { animation-play-state: paused; }
+  .hero[data-playing="false"] :is(.data-packet, .data-tier, .tier-shadow, .data-light, .data-bars rect) { animation-play-state: paused; }
+}
+/* Open the stack from the top and settle each tier from the bottom up. */
+@keyframes stack-base {
+  0%, 16%, 100% { transform: translateY(20px); }
+  27%, 84% { transform: translateY(0); }
+}
+@keyframes stack-middle {
+  0%, 24%, 100% { transform: translateY(-12px); }
+  34% { transform: translateY(2px); }
+  38%, 80% { transform: translateY(0); }
+}
+@keyframes stack-lid {
+  0%, 32%, 100% { transform: translateY(-44px); }
+  43% { transform: translateY(3px); }
+  48%, 75% { transform: translateY(0); }
+}
+@keyframes stack-shadow {
+  0%, 24%, 100% { opacity: .14; }
+  34%, 78% { opacity: 1; }
+}
+@keyframes lid-shadow {
+  0%, 32%, 100% { opacity: .14; }
+  43%, 75% { opacity: 1; }
 }
 @keyframes data-flow { to { stroke-dashoffset: -100; } }
 @keyframes data-write { 0%, 55%, 100% { opacity: 1; } 75% { opacity: .3; } }
@@ -1086,8 +1115,8 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
     padding-block: 2.75rem;
   }
 
-  .hero-copy { max-width: 57%; }
-  .hero h1 { font-size: clamp(3.25rem, 11vw, 5.65rem); }
+  .hero-copy { max-width: 60%; }
+  .hero h1 { font-size: 9.8vw; }
   .hero-headline { margin-top: .5rem; }
   .hero-actions { margin-top: 1.35rem; }
   .hero-cards { top: 50%; right: 1rem; width: 50vw; }
@@ -1102,8 +1131,9 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
 
 @media (max-width: 40rem) {
   .hero-copy { max-width: 100%; }
-  .hero-inner { padding-block: 2rem 14rem; }
-  .hero-lens { width: 18rem; inset: auto 50% -2rem auto; transform: translateX(50%); }
+  .hero h1 { font-size: max(3.25rem, 11vw); }
+  .hero-inner { padding-block: 2rem 18rem; }
+  .hero-lens { width: 18rem; inset: auto 50% 0 auto; transform: translateX(50%); }
   .hero-cards { width: 22rem; inset: auto 50% -4.25rem auto; transform: translateX(50%); }
   .hero-orbits { inset-block-start: 8.75rem; width: min(105vw, 23rem); }
   .footer-inner { flex-wrap: wrap; }
