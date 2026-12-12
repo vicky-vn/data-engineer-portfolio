@@ -1,6 +1,5 @@
 import { TagList } from './TagList'
 import {
-  Activity,
   ArrowUp,
   ChartNoAxesCombined,
   ChevronDown,
@@ -12,10 +11,10 @@ import {
   MapPin,
   Menu,
   Moon,
-  Plug2,
   ScanSearch,
   ShieldCheck,
   Sun,
+  Workflow,
   X,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
@@ -48,11 +47,11 @@ const navigation = [
 
 const skillIcons: Record<string, LucideIcon> = {
   'languages-frameworks': CodeXml,
-  'apis-integrations': Plug2,
+  'data-pipelines': Workflow,
   databases: Database,
-  'monitoring-userops': Activity,
-  'cloud-devops': Cloud,
-  'diagnostics-support': ScanSearch,
+  'spark-lakehouse': Layers3,
+  'cloud-platforms': Cloud,
+  'data-quality': ScanSearch,
 }
 
 const projectIcons: Record<string, LucideIcon> = {
