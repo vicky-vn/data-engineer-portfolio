@@ -183,6 +183,20 @@ export const portfolio: Portfolio = {
   ],
   projects: [
     {
+      id: 'retailflow',
+      title: 'RetailFlow',
+      description: 'A local PySpark lakehouse that turns one million synthetic retail orders into daily sales trends and inventory reports.',
+      highlights: [
+        'Used Delta Lake merges to process 15,000 late orders and 659 corrections without double-counting sales.',
+        'Matched each order to its historical price using a Type 2 slowly changing dimension.',
+        'Reconciled 720 sales totals by date, product and channel against the raw files and tested recovery after an interrupted run.',
+      ],
+      tags: ['PySpark', 'Spark SQL', 'Delta Lake', 'Streamlit', 'pytest'],
+      links: [
+        { label: 'View on GitHub', href: 'https://github.com/vicky-vn/retailflow' },
+      ],
+    },
+    {
       id: 'cryptoxtract',
       title: 'CryptoXtract',
       description: 'A containerized ETL pipeline that turns CoinGecko market data into an analytics-ready PostgreSQL dataset.',

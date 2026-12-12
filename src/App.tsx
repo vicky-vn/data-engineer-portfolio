@@ -13,6 +13,7 @@ import {
   Moon,
   ScanSearch,
   ShieldCheck,
+  ShoppingBasket,
   Sun,
   Workflow,
   X,
@@ -55,6 +56,7 @@ const skillIcons: Record<string, LucideIcon> = {
 }
 
 const projectIcons: Record<string, LucideIcon> = {
+  retailflow: ShoppingBasket,
   filterit: ShieldCheck,
   cryptoxtract: ChartNoAxesCombined,
 }
