@@ -1,6 +1,7 @@
 import { TagList } from './TagList'
 import {
   ArrowUp,
+  BusFront,
   ChartNoAxesCombined,
   ChevronDown,
   Cloud,
@@ -56,6 +57,7 @@ const skillIcons: Record<string, LucideIcon> = {
 }
 
 const projectIcons: Record<string, LucideIcon> = {
+  transitpulse: BusFront,
   retailflow: ShoppingBasket,
   filterit: ShieldCheck,
   cryptoxtract: ChartNoAxesCombined,

@@ -183,6 +183,21 @@ export const portfolio: Portfolio = {
   ],
   projects: [
     {
+      id: 'transitpulse',
+      title: 'TransitPulse Toronto',
+      description: 'A live map of Toronto buses and streetcars that compares TTC arrival predictions with scheduled service.',
+      highlights: [
+        'Matched GTFS Realtime predictions to scheduled stops by trip, route, stop sequence and service date.',
+        'Built a local Kafka and Spark Structured Streaming pipeline with checkpoint recovery and event-time deduplication.',
+        'Replayed a duplicate feed, restarted the stream and verified that all 2,697 rows matched across Delta Lake and PostgreSQL.',
+      ],
+      tags: ['Apache Kafka', 'PySpark', 'Delta Lake', 'PostgreSQL', 'Streamlit'],
+      links: [
+        { label: 'Live Demo', href: 'https://transitpulse-vn.streamlit.app/' },
+        { label: 'View on GitHub', href: 'https://github.com/vicky-vn/transitpulse' },
+      ],
+    },
+    {
       id: 'retailflow',
       title: 'RetailFlow',
       description: 'A local PySpark lakehouse that turns one million synthetic retail orders into daily sales trends and inventory reports.',
