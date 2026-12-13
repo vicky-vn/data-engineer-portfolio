@@ -193,6 +193,7 @@ export const portfolio: Portfolio = {
       ],
       tags: ['PySpark', 'Spark SQL', 'Delta Lake', 'Streamlit', 'pytest'],
       links: [
+        { label: 'Live Demo', href: 'https://retailflow-vn.streamlit.app/' },
         { label: 'View on GitHub', href: 'https://github.com/vicky-vn/retailflow' },
       ],
     },
