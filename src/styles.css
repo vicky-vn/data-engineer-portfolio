@@ -957,6 +957,24 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
   text-underline-offset: .19em;
 }
 
+.demo-button {
+  min-height: 44px;
+  padding: .55rem .85rem;
+  gap: .65rem;
+  font-size: .91rem;
+  box-shadow: 0 2px 4px #18171414;
+}
+
+.demo-button svg:last-child {
+  box-sizing: content-box;
+  padding-left: .6rem;
+  border-left: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+}
+
+@media (max-width: 30rem) {
+  .demo-button { width: 100%; }
+}
+
 .entry-disclosure { border-top: 1px solid var(--line); }
 
 .entry-disclosure summary {

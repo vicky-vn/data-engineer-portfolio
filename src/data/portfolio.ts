@@ -13,6 +13,7 @@ export type PortfolioEntry = {
   description?: string
   highlights?: string[]
   tags?: string[]
+  demoUrl?: string
   links?: PortfolioLink[]
 }
 
@@ -192,10 +193,7 @@ export const portfolio: Portfolio = {
         'Replayed a duplicate feed, restarted the stream and verified that all 2,697 rows matched across Delta Lake and PostgreSQL.',
       ],
       tags: ['Apache Kafka', 'PySpark', 'Delta Lake', 'PostgreSQL', 'Streamlit'],
-      links: [
-        { label: 'Live Demo', href: 'https://transitpulse-vn.streamlit.app/' },
-        { label: 'View on GitHub', href: 'https://github.com/vicky-vn/transitpulse' },
-      ],
+      demoUrl: 'https://transitpulse-vn.streamlit.app/',
     },
     {
       id: 'retailflow',
@@ -207,10 +205,7 @@ export const portfolio: Portfolio = {
         'Reconciled 720 sales totals by date, product and channel against the raw files and tested recovery after an interrupted run.',
       ],
       tags: ['PySpark', 'Spark SQL', 'Delta Lake', 'Streamlit', 'pytest'],
-      links: [
-        { label: 'Live Demo', href: 'https://retailflow-vn.streamlit.app/' },
-        { label: 'View on GitHub', href: 'https://github.com/vicky-vn/retailflow' },
-      ],
+      demoUrl: 'https://retailflow-vn.streamlit.app/',
     },
     {
       id: 'cryptoxtract',

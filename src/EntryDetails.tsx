@@ -1,5 +1,5 @@
 import { TagList } from './TagList'
-import { ArrowUpRight, ChevronDown } from 'lucide-react'
+import { ArrowUpRight, ChevronDown, MonitorPlay } from 'lucide-react'
 import type { PortfolioEntry } from './data/portfolio'
 import { SiteLink } from './SiteLink'
 
@@ -15,7 +15,19 @@ export function EntryDetails({ entry, collapseHighlights = false }: { entry: Por
       {entry.description && <p className="entry-description">{entry.description}</p>}
       {!collapseHighlights && highlights}
       {!!entry.tags?.length && <TagList tags={entry.tags} />}
-      {!!entry.links?.length && (
+      {entry.demoUrl ? (
+        <div className="entry-links">
+          <SiteLink
+            className="button button-primary demo-button"
+            href={entry.demoUrl}
+            aria-label={`View Live Demo – ${entry.title}`}
+          >
+            <MonitorPlay size={21} aria-hidden="true" />
+            View Live Demo
+            <ArrowUpRight size={17} aria-hidden="true" />
+          </SiteLink>
+        </div>
+      ) : !!entry.links?.length && (
         <ul className="entry-links">
           {entry.links.map((link) => (
             <li key={link.href}>
