@@ -1191,3 +1191,24 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
     transform: none !important;
   }
 }
+
+.project-intro {
+  display: grid;
+  grid-template-columns: 1fr 46%;
+  align-items: center;
+  gap: 1rem;
+  margin-block: .35rem;
+}
+.project-preview {
+  display: block;
+  overflow: hidden;
+  border-radius: .65rem;
+  border: 1px solid var(--line);
+  background: var(--inset);
+}
+.project-preview img { display: block; width: 100%; height: auto; }
+.project-preview:hover { border-color: var(--accent); }
+@media (max-width: 40rem) {
+  .project-intro { grid-template-columns: minmax(0, 1fr); gap: .7rem; }
+  .project-preview { grid-row: 1; }
+}

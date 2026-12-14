@@ -14,6 +14,7 @@ export type PortfolioEntry = {
   highlights?: string[]
   tags?: string[]
   demoUrl?: string
+  previewUrl?: string
   links?: PortfolioLink[]
 }
 
@@ -194,6 +195,7 @@ export const portfolio: Portfolio = {
       ],
       tags: ['Apache Kafka', 'PySpark', 'Delta Lake', 'PostgreSQL', 'Streamlit'],
       demoUrl: 'https://transitpulse-vn.streamlit.app/',
+      previewUrl: 'https://storage.googleapis.com/s4a-prod-share-preview/default/st_app_screenshot_image/a32b653e-f52b-4ae6-b5a2-38d7f50b7bcd/Home_Page.png',
     },
     {
       id: 'retailflow',
@@ -206,6 +208,7 @@ export const portfolio: Portfolio = {
       ],
       tags: ['PySpark', 'Spark SQL', 'Delta Lake', 'Streamlit', 'pytest'],
       demoUrl: 'https://retailflow-vn.streamlit.app/',
+      previewUrl: 'https://storage.googleapis.com/s4a-prod-share-preview/default/st_app_screenshot_image/448641e0-8149-4b20-baff-d58ab9d0b08b/Home_Page.png',
     },
     {
       id: 'cryptoxtract',
@@ -213,6 +216,7 @@ export const portfolio: Portfolio = {
       description: 'A containerized ETL pipeline that turns CoinGecko market data into an analytics-ready PostgreSQL dataset.',
       tags: ['Python', 'dbt', 'Streamlit', 'PostgreSQL', 'Docker'],
       demoUrl: 'https://cryptoxtract-vn.streamlit.app/',
+      previewUrl: 'https://storage.googleapis.com/s4a-prod-share-preview/default/st_app_screenshot_image/14ffddfb-6017-407f-bd43-7e05f22b851f/Home_Page.png',
     },
     {
       id: 'filterit',
