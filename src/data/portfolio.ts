@@ -218,19 +218,6 @@ export const portfolio: Portfolio = {
       demoUrl: 'https://cryptoxtract-vn.streamlit.app/',
       previewUrl: 'https://storage.googleapis.com/s4a-prod-share-preview/default/st_app_screenshot_image/14ffddfb-6017-407f-bd43-7e05f22b851f/Home_Page.png',
     },
-    {
-      id: 'filterit',
-      title: 'FilterIt',
-      description: 'A privacy firewall that redacts sensitive information before it reaches a language model.',
-      highlights: [
-        'Integrated spaCy and OpenAI APIs to automate PII detection and redaction.',
-        'Added two-factor authentication and documented the app architecture, API integrations, database interactions, and data flows.',
-      ],
-      tags: ['Python', 'Flask', 'React', 'MongoDB', 'spaCy', 'OpenAI APIs'],
-      links: [
-        { label: 'View on GitHub', href: 'https://github.com/vicky-vn/filterIt' },
-      ],
-    },
   ],
   certifications: [
     {
