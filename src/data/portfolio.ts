@@ -211,10 +211,8 @@ export const portfolio: Portfolio = {
       id: 'cryptoxtract',
       title: 'CryptoXtract',
       description: 'A containerized ETL pipeline that turns CoinGecko market data into an analytics-ready PostgreSQL dataset.',
-      tags: ['Python', 'dbt', 'Apache Airflow', 'PostgreSQL', 'Docker'],
-      links: [
-        { label: 'View on GitHub', href: 'https://github.com/vicky-vn/CryptoXtract' },
-      ],
+      tags: ['Python', 'dbt', 'Streamlit', 'PostgreSQL', 'Docker'],
+      demoUrl: 'https://cryptoxtract-vn.streamlit.app/',
     },
     {
       id: 'filterit',
