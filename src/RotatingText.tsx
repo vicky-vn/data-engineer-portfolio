@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
+import { matchNicknameLetters } from './nameAssembly'
 
-export function RotatingText({ words, playing = true }: { words: string[]; playing?: boolean }) {
+export function RotatingText({ words, playing = true, nickname }: { words: string[]; playing?: boolean; nickname?: string }) {
   const windowRef = useRef<HTMLSpanElement>(null)
   const animations = useRef<Animation[]>([])
 
@@ -47,7 +48,16 @@ export function RotatingText({ words, playing = true }: { words: string[]; playi
 
   return (
     <span className="rotating-text" aria-hidden="true" ref={windowRef}>
-      {words.map((word) => <span key={word}>{word}</span>)}
+      {words.map((word) => {
+        const letters = nickname ? matchNicknameLetters(nickname, word) : null
+        return (
+          <span key={word}>
+            {letters ? letters.map(({ letter, index, stays }) =>
+              stays ? <span className="nickname-letter" key={index}>{letter}</span> : letter
+            ) : word}
+          </span>
+        )
+      })}
     </span>
   )
 }

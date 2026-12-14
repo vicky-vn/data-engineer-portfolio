@@ -35,7 +35,7 @@ export function AboutContent() {
       <div className="about-copy">
         <h3 className="about-greeting">
           Hey, I’m <span className="visually-hidden">{greetingNames.join(', short for ')}</span>
-          <RotatingText words={greetingNames} />
+          <RotatingText words={greetingNames} nickname={portfolio.name.nickname} />
         </h3>
         {portfolio.about.length
           ? portfolio.about.map((paragraph) => <p key={paragraph}>{paragraph}</p>)

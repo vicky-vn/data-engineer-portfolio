@@ -522,13 +522,18 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
 [data-theme="light"] .hero-name-letter { color: var(--accent); }
 [data-theme="light"] .hero-name-light { -webkit-text-stroke: .018em var(--accent); }
 
-/* Peak each name sweep as its marker crosses the top of the tilted ring. */
+/* Repeat the sweep halfway through each orbit without changing its speed. */
 @keyframes hero-name-inner-sweep {
   0% { opacity: 0; background-position: 100% 50%; }
   5% { opacity: .68; }
   11.5% { opacity: 1; background-position: 50% 50%; }
   19% { opacity: .9; }
-  28%, 100% { opacity: 0; background-position: 0% 50%; }
+  28% { opacity: 0; background-position: 0% 50%; }
+  50% { opacity: 0; background-position: 100% 50%; }
+  55% { opacity: .68; }
+  61.5% { opacity: 1; background-position: 50% 50%; }
+  69% { opacity: .9; }
+  78%, 100% { opacity: 0; background-position: 0% 50%; }
 }
 
 @keyframes hero-name-crossed-sweep {
@@ -536,7 +541,12 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
   8% { opacity: .68; }
   14% { opacity: 1; background-position: 50% 50%; }
   20% { opacity: .9; }
-  29%, 100% { opacity: 0; background-position: 100% 50%; }
+  29% { opacity: 0; background-position: 100% 50%; }
+  50%, 53% { opacity: 0; background-position: 0% 50%; }
+  58% { opacity: .68; }
+  64% { opacity: 1; background-position: 50% 50%; }
+  70% { opacity: .9; }
+  79%, 100% { opacity: 0; background-position: 100% 50%; }
 }
 
 .hero-focus {
@@ -705,7 +715,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
   color: var(--ink);
 }
 
-.about-greeting .rotating-text > span:first-child:not(:only-child) {
+.about-greeting .nickname-letter {
   color: var(--accent);
 }
 
